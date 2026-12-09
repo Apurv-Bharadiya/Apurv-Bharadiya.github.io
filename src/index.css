@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: "Inter", system-ui, sans-serif;
+    background-color: #f7f7f5;
+    color: #141413;
+  }
+  html.dark {
+    background-color: #000000;
+    color: #f4f4f5;
+  }
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle technical GIS graticule overlay for hero & banner */
+.gis-grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(2, 132, 199, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+html.dark .gis-grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(6, 182, 212, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.075) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-enter {
+  animation: fadeSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes drawerIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.drawer-enter {
+  animation: drawerIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.leaflet-container {
+  background: #050505;
+  font-family: "Inter", sans-serif;
+}
+
+html:not(.dark) .leaflet-container {
+  background: #ecece8;
+}
+
+.leaflet-control-attribution {
+  font-size: 9px !important;
+  opacity: 0.7;
+}
+
+.pin-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: #0284c7;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.28);
+}
+
+html.dark .pin-dot {
+  background: #06b6d4;
+  border: 2px solid #000000;
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.36);
+}
+
+/* Ink-friendly print stylesheet for Résumé */
+@media print {
+  html,
+  html.dark,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  * {
+    color: #111111 !important;
+    border-color: #d4d4d8 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+}
