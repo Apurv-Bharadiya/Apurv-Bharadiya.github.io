@@ -24,7 +24,7 @@ export const PLATE_META: Record<TabId, PlateMeta> = {
     lat: '21.83° N',
     lon: '73.75° E',
     datum: 'Sentinel-1/2 · HEC-RAS 2D',
-    rightNote: '8 Verified Projects & Tools',
+    rightNote: '9 Verified Projects & Tools',
   },
   resume: {
     plateLabel: 'Plate 03',
@@ -39,8 +39,8 @@ export const PLATE_META: Record<TabId, PlateMeta> = {
     place: 'Zenodo & OpenAIRE Archive',
     lat: 'ORCID',
     lon: '0009-0009-1556-0899',
-    datum: 'PyPI hydroras-kit v1.0.1',
-    rightNote: '4 Citable DOIs · MIT Open Source',
+    datum: '2 PyPI Packages · 4 Live Apps',
+    rightNote: '7 Citable Zenodo DOIs · MIT Open Source',
   },
 };
 
@@ -61,6 +61,7 @@ export const PERSON = {
     scholar: 'https://scholar.google.com/citations?hl=en&user=_5eaeHAAAAAJ',
     researchgate: 'https://www.researchgate.net/profile/Apurv-Bharadiya?ev=hdr_xprf',
     pypi: 'https://pypi.org/project/hydroras-kit/',
+    pypiIdf: 'https://pypi.org/project/hydroidf-extreme/',
   },
 };
 
@@ -102,7 +103,7 @@ export const DOMAIN_CARDS: DomainCard[] = [
     accent: 'indigo',
     description:
       'Leakage-free flood susceptibility modeling with 2 km spatial block cross-validation, VIF feature pruning, and installable Python engineering packages.',
-    metrics: '0.92 ROC-AUC · PyPI v1.0.1 · 4 DOIs',
+    metrics: '2 PyPI Packages · 7 Zenodo DOIs · 0.92 AUC',
     stack: ['Python', 'Spatial Block CV', 'Scikit-Learn', 'PyPI Packaging', 'MkDocs'],
   },
   {
@@ -188,7 +189,7 @@ export interface PortfolioItem {
   linkUrl: string;
   secondaryLabel?: string;
   secondaryUrl?: string;
-  citeKey?: 'hydroras' | 'geoai' | 'hydralab' | 'hub';
+  citeKey?: 'hydroidf' | 'hydroras' | 'geoai' | 'hydroearth' | 'hydrorunoff' | 'hydralab' | 'hub';
   iconType: 'sar' | 'ras' | 'geoai' | 'runoff' | 'jump' | 'gpr' | 'structure' | 'hub';
 }
 
@@ -214,6 +215,30 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     secondaryLabel: 'GitHub',
     secondaryUrl: 'https://github.com/Apurv-Bharadiya/HydroEarth-Explorer',
     iconType: 'sar',
+    citeKey: 'hydroearth',
+  },
+  {
+    id: 'hydroidf-extreme',
+    kind: 'tool',
+    categories: ['water', 'gis'],
+    accent: 'cyan',
+    title: 'HydroIDF-Extreme',
+    locationDate: 'Web App + PyPI v1.0.0 · 2026',
+    summary:
+      'Storm-Radar flood frequency workbench (Gumbel, LP3, GEV L-Moments) with 95% CI bands, climate-adjusted IDF/DDF curves, Alternating Block hyetographs, and Mann-Kendall trend tests.',
+    problem:
+      'Hydrologists often juggle separate spreadsheets for extreme-value fitting, climate-change IDF scaling, Mann-Kendall trend testing, and HEC-HMS/SWMM storm hyetographs.',
+    myRole:
+      'Engineered both the interactive React/TypeScript browser workbench (with Smart CSV Column Mapper & SVG/PDF reports) and the companion PyPI Python library & CLI (pip install hydroidf-extreme).',
+    outcome:
+      'Live web workbench on GitHub Pages, published on PyPI (v1.0.0), and archived with Zenodo DOI 10.5281/zenodo.25045926.',
+    tools: 'Python · PyPI · React · GEV L-Moments · IDF/DDF · Hyetograph',
+    linkLabel: 'Launch workbench',
+    linkUrl: 'https://apurv-bharadiya.github.io/HydroIDF-Extreme/',
+    secondaryLabel: 'PyPI v1.0.0',
+    secondaryUrl: 'https://pypi.org/project/hydroidf-extreme/',
+    citeKey: 'hydroidf',
+    iconType: 'runoff',
   },
   {
     id: 'hydroras-kit',
@@ -282,6 +307,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     linkUrl: 'https://apurv-bharadiya.github.io/HydroRunoff-Lab/',
     secondaryLabel: 'GitHub',
     secondaryUrl: 'https://github.com/Apurv-Bharadiya/HydroRunoff-Lab',
+    citeKey: 'hydrorunoff',
     iconType: 'runoff',
   },
   {
@@ -496,6 +522,18 @@ export const CERTIFICATIONS = [
 
 export const RESEARCH_PUBLICATIONS = [
   {
+    id: 'hydroidf',
+    type: 'Web Workbench & PyPI · Zenodo',
+    year: '2026',
+    title: 'HydroIDF-Extreme (v1.0.0) — Flood Frequency, Climate-Adjusted IDF/DDF & Hyetograph Toolkit',
+    venue: 'PyPI (pip install hydroidf-extreme) · GitHub Pages Storm-Radar Workbench',
+    doi: '10.5281/zenodo.25045926',
+    doiUrl: 'https://doi.org/10.5281/zenodo.25045926',
+    extraLabel: 'Live App',
+    extraUrl: 'https://apurv-bharadiya.github.io/HydroIDF-Extreme/',
+    citeKey: 'hydroidf' as const,
+  },
+  {
     id: 'geoai',
     type: 'Technical Note · Zenodo & OpenAIRE',
     year: '2026',
@@ -519,6 +557,30 @@ export const RESEARCH_PUBLICATIONS = [
     extraLabel: 'PyPI Package',
     extraUrl: 'https://pypi.org/project/hydroras-kit/',
     citeKey: 'hydroras' as const,
+  },
+  {
+    id: 'hydroearth',
+    type: 'Earth Engine App · Zenodo',
+    year: '2026',
+    title: 'HydroEarth-Explorer — Cloud-Native Sentinel-1 SAR & Sentinel-2 Flood Screening App',
+    venue: 'Google Earth Engine & Zenodo Archive',
+    doi: '10.5281/zenodo.24988717',
+    doiUrl: 'https://doi.org/10.5281/zenodo.24988717',
+    extraLabel: 'Live GEE App',
+    extraUrl: 'https://apurv44-wre.projects.earthengine.app/view/hydroearth-explorer',
+    citeKey: 'hydroearth' as const,
+  },
+  {
+    id: 'hydrorunoff',
+    type: 'Hydrology Simulator · Zenodo',
+    year: '2026',
+    title: 'HydroRunoff-Lab — Interactive NRCS TR-55 Urban Rainfall-Runoff Simulator',
+    venue: 'GitHub Pages Web App & Zenodo Archive',
+    doi: '10.5281/zenodo.24987479',
+    doiUrl: 'https://doi.org/10.5281/zenodo.24987479',
+    extraLabel: 'Live App',
+    extraUrl: 'https://apurv-bharadiya.github.io/HydroRunoff-Lab/',
+    citeKey: 'hydrorunoff' as const,
   },
   {
     id: 'hydralab',
@@ -547,6 +609,40 @@ export const RESEARCH_PUBLICATIONS = [
 ];
 
 export const BIBTEX: Record<string, { title: string; code: string }> = {
+  hydroidf: {
+    title: 'HydroIDF-Extreme (v1.0.0)',
+    code: `@software{bharadiya_2026_hydroidf_extreme,
+  author    = {Bharadiya, Apurv},
+  title     = {{HydroIDF-Extreme: Flood Frequency Analysis, Climate-Adjusted IDF/DDF Curves & Alternating Block Hyetograph Toolkit}},
+  version   = {v1.0.0},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25045926},
+  url       = {https://doi.org/10.5281/zenodo.25045926}
+}`,
+  },
+  hydroearth: {
+    title: 'HydroEarth-Explorer (GEE)',
+    code: `@software{bharadiya_2026_hydroearth,
+  author    = {Bharadiya, Apurv},
+  title     = {{HydroEarth-Explorer: Cloud-Native Sentinel-1 SAR & Sentinel-2 Surface Water Screening App}},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24988717},
+  url       = {https://doi.org/10.5281/zenodo.24988717}
+}`,
+  },
+  hydrorunoff: {
+    title: 'HydroRunoff-Lab (NRCS TR-55)',
+    code: `@software{bharadiya_2026_hydrorunoff,
+  author    = {Bharadiya, Apurv},
+  title     = {{HydroRunoff-Lab: Interactive NRCS TR-55 Rainfall-Runoff Simulator}},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24987479},
+  url       = {https://doi.org/10.5281/zenodo.24987479}
+}`,
+  },
   geoai: {
     title: 'Urban Flood Susceptibility GeoAI Technical Note',
     code: `@techreport{bharadiya_2026_geoai_flood,

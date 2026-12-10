@@ -321,9 +321,9 @@ export default function App() {
                     {/* Quick Verified Metrics Strip */}
                     <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80">
                       {[
-                        { val: 'v1.0.1', label: 'PyPI hydroras-kit', color: 'text-cyan-600 dark:text-cyan-400' },
-                        { val: '4 DOIs', label: 'Zenodo & ORCID', color: 'text-indigo-600 dark:text-indigo-400' },
-                        { val: '3 Apps', label: 'Live GEE & WebGL', color: 'text-emerald-600 dark:text-emerald-400' },
+                        { val: '2 PyPI', label: 'hydroras & hydroidf', color: 'text-cyan-600 dark:text-cyan-400' },
+                        { val: '7 DOIs', label: 'Zenodo & ORCID', color: 'text-indigo-600 dark:text-indigo-400' },
+                        { val: '4 Apps', label: 'Live GEE & WebGL', color: 'text-emerald-600 dark:text-emerald-400' },
                         { val: '5,000+ m²', label: 'GPR Field Surveys', color: 'text-amber-600 dark:text-amber-400' },
                       ].map((stat) => (
                         <div key={stat.label}>
@@ -362,7 +362,7 @@ export default function App() {
                     onClick={() => navigate('portfolio')}
                     className="inline-flex items-center gap-1 font-mono text-xs font-medium text-cyan-700 hover:underline dark:text-cyan-400"
                   >
-                    View all 8 projects <ArrowUpRight className="h-3.5 w-3.5" />
+                    View all 9 projects <ArrowUpRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
 
@@ -767,7 +767,7 @@ export default function App() {
               <div className="flex flex-wrap gap-2">
                 {(
                   [
-                    ['all', 'All (8)'],
+                    ['all', 'All (9)'],
                     ['water', 'Water & Hydraulics'],
                     ['gis', 'Remote Sensing & GIS'],
                     ['field', 'Field & Structural'],
@@ -993,6 +993,7 @@ export default function App() {
                   { label: 'Google Scholar', url: PERSON.links.scholar },
                   { label: 'ResearchGate', url: PERSON.links.researchgate },
                   { label: 'PyPI hydroras-kit', url: PERSON.links.pypi },
+                  { label: 'PyPI hydroidf-extreme', url: PERSON.links.pypiIdf },
                 ].map((link) => (
                   <a
                     key={link.label}
@@ -1139,11 +1140,11 @@ export default function App() {
               </div>
               <ul className="mt-4 space-y-2.5 text-sm text-zinc-600 dark:text-zinc-400">
                 {[
-                  { label: 'HydroEarth-Explorer (GEE)', url: PORTFOLIO_ITEMS[0].linkUrl },
-                  { label: 'HydroRAS-Kit (PyPI v1.0.1)', url: PORTFOLIO_ITEMS[1].linkUrl },
-                  { label: 'HydroRunoff-Lab (NRCS TR-55)', url: PORTFOLIO_ITEMS[3].linkUrl },
-                  { label: 'HydraLab-3D (WebGL Flume)', url: PORTFOLIO_ITEMS[4].linkUrl },
-                  { label: 'Urban Flood GeoAI (Colab)', url: PORTFOLIO_ITEMS[2].linkUrl },
+                  { label: 'HydroIDF-Extreme (Web + PyPI)', url: 'https://apurv-bharadiya.github.io/HydroIDF-Extreme/' },
+                  { label: 'HydroEarth-Explorer (GEE)', url: 'https://apurv44-wre.projects.earthengine.app/view/hydroearth-explorer' },
+                  { label: 'HydroRAS-Kit (PyPI v1.0.1)', url: 'https://pypi.org/project/hydroras-kit/' },
+                  { label: 'HydroRunoff-Lab (NRCS TR-55)', url: 'https://apurv-bharadiya.github.io/HydroRunoff-Lab/' },
+                  { label: 'HydraLab-3D (WebGL Flume)', url: 'https://apurv-bharadiya.github.io/HydraLab-3D-Hydraulic-Jump-Simulator/' },
                 ].map((tool) => (
                   <li key={tool.label}>
                     <a
